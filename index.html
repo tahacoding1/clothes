@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UrbanWear</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="nav-container">
+
+            <div class="logo">URBANWEAR</div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="stuff.html">Stuff</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+         <div class="nav-buttons">
+    <button class="btn login" onclick="window.location.href='login.html'">Login</button>
+    <button class="btn signup" onclick="window.location.href='signup.html'">Signup</button>
+    <button class="btn add-to-cart" onclick="window.location.href='cart.html'">
+        <i class="fas fa-cart-plus"></i>
+    </button>
+</div>
+
+            <div class="toggle-btn" id="toggleBtn">☰</div>
+        </div>
+    </nav>
+
+    <!-- ================= MOBILE MENU ================= -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="stuff.html">Stuff</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+
+            <div class="mobile-buttons">
+                <button class="btn login">Login</button>
+                <button class="btn signup">Signup</button>
+                <button class="btn add-to-cart"><i class="fas fa-cart-plus"></i></button>
+            </div>
+        </ul>
+    </div>
+
+    <!-- ================= CART PANEL ================= -->
+    <!-- Add-to-Cart Panel -->
+    <div id="cartPanel" class="cart-panel">
+        <span id="closeCart" class="close-cart">&times;</span>
+        <h3>Your Cart</h3>
+        <p>No items yet</p>
+    </div>
+
+    <!-- ================= CAROUSEL ================= -->
+    <section class="carousel-section">
+        <div class="carousel">
+            <div class="slide active">
+                <img
+                    src="https://static.vecteezy.com/system/resources/previews/024/928/843/non_2x/variety-of-modern-garments-hanging-in-elegant-clothing-store-boutique-generated-by-ai-free-photo.jpg">
+                <div class="overlay"></div>
+                <div class="content">
+                    <h1>Luxury Street Collection</h1>
+                    <p>Bold. Modern. Premium Fashion.</p>
+                    <button class="buy-btn">Buy Now</button>
+                </div>
+            </div>
+            <div class="slide">
+                <img
+                    src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1920&q=80">
+                <div class="overlay"></div>
+                <div class="content">
+                    <h1>Minimal Urban Style</h1>
+                    <p>Designed For Confidence & Comfort.</p>
+                    <button class="buy-btn">Buy Now</button>
+                </div>
+            </div>
+            <div class="slide">
+                <img
+                    src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1920&q=80">
+                <div class="overlay"></div>
+                <div class="content">
+                    <h1>Exclusive Winter Drop</h1>
+                    <p>Premium Quality That Speaks Luxury.</p>
+                    <button class="buy-btn">Buy Now</button>
+                </div>
+            </div>
+            <div class="controls">
+                <span class="prev">&#10094;</span>
+                <span class="next">&#10095;</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT SECTION ================= -->
+    <section class="about-section">
+        <div class="about-container">
+            <!-- Left Image -->
+            <div class="about-image">
+                <img src="https://images.pexels.com/photos/2983464/pexels-photo-2983464.jpeg?auto=compress&cs=tinysrgb&w=800"
+                    alt="UrbanWear Clothing">
+            </div>
+
+            <!-- Right Content -->
+            <div class="about-content">
+                <h2>About UrbanWear</h2>
+                <p>UrbanWear is a modern clothing brand blending luxury street style with comfort and confidence. Our
+                    collections are designed for individuals who want to stand out while embracing premium quality
+                    fashion.</p>
+                <button class="btn about-btn" onclick="location.href='about.html'">About</button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= SALE SECTION ================= -->
+    <section class="sales-section">
+        <div class="sales-container">
+
+            <!-- Left: Product Sold / Available -->
+            <div class="sales-countdown">
+                <h2>Product Sales</h2>
+                <div class="sales-list">
+                    <div class="product" data-sold="70" data-available="30">
+                        <div class="product-name">Jeans</div>
+                        <div class="stock">Sold: 0 / Available: 0</div>
+                    </div>
+                    <div class="product" data-sold="50" data-available="50">
+                        <div class="product-name">Cargo</div>
+                        <div class="stock">Sold: 0 / Available: 0</div>
+                    </div>
+                    <div class="product" data-sold="90" data-available="10">
+                        <div class="product-name">T-Shirts</div>
+                        <div class="stock">Sold: 0 / Available: 0</div>
+                    </div>
+                    <div class="product" data-sold="40" data-available="60">
+                        <div class="product-name">Hoodies</div>
+                        <div class="stock">Sold: 0 / Available: 0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Sales Bar Graph -->
+            <div class="sales-graph">
+                <h2>Sales Bar Graph</h2>
+                <div class="bar-container">
+                    <div class="bar" data-percent="70">
+                        <div class="bar-fill">Jeans</div>
+                    </div>
+                    <div class="bar" data-percent="50">
+                        <div class="bar-fill">Cargo</div>
+                    </div>
+                    <div class="bar" data-percent="90">
+                        <div class="bar-fill">T-Shirts</div>
+                    </div>
+                    <div class="bar" data-percent="40">
+                        <div class="bar-fill">Hoodies</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= PRODUCTS SECTION ================= -->
+    <section class="products-section">
+        <h2>Our Products</h2>
+        <div class="products-container">
+            <!-- Product Card -->
+            <div class="product-card">
+                <img src="https://lscoglobal.scene7.com/is/image/lscoglobal/US_Loose_Baggy_PLP_Headers__M_565_LOOSESTRAIGHT?fmt=jpeg&qlt=70&resMode=sharp2&fit=crop,1&op_usm=0.6,0.6,8&wid=1200&hei=1500"
+                    alt="Jeans">
+                <div class="product-info">
+                    <h3>Jeans</h3>
+                    <p>Premium denim for everyday comfort.</p>
+                    <div class="price">
+                        <span class="original-price">PKR 2,200</span>
+                        <span class="discounted-price">PKR 1,800</span>
+                    </div>
+                    <button class="buy-btn">Shop Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://i5.walmartimages.com/seo/Lee-Men-s-Wyoming-Cargo-Pant_c0dfa107-0de4-4762-b91d-d83361378837.45b52101fe499952b17dfde7d11cbfc3.jpeg"
+                    alt="Cargo">
+                <div class="product-info">
+                    <h3>Cargo Pants</h3>
+                    <p>Functional & stylish for urban adventures.</p>
+                    <div class="price">
+                        <span class="original-price">PKR 2,500</span>
+                        <span class="discounted-price">PKR 2,000</span>
+                    </div>
+                    <button class="buy-btn">Shop Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://cdn.pixabay.com/photo/2024/01/20/01/54/ai-generated-8520240_1280.jpg" alt="T-Shirt">
+                <div class="product-info">
+                    <h3>T-Shirt</h3>
+                    <p>Comfortable & trendy for casual wear.</p>
+                    <div class="price">
+                        <span class="original-price">PKR 1,400</span>
+                        <span class="discounted-price">PKR 1,000</span>
+                    </div>
+                    <button class="buy-btn">Shop Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://i5.walmartimages.com/seo/LLIMED-Double-Pockets-Shirts-For-Men-Solid-Color-Lapel-Long-Sleeve-Shirt-Regular-Fit-Button-Down-Dress-Shirts_7b1735dc-76f9-45b6-8422-17e028109d7c.6d1021e35ae17c31671eb78022aec2eb.jpeg"
+                    alt="Shirt">
+                <div class="product-info">
+                    <h3>Shirts</h3>
+                    <p>Sharp & classic designs for every occasion.</p>
+                    <div class="price">
+                        <span class="original-price">PKR 1,800</span>
+                        <span class="discounted-price">PKR 1,500</span>
+                    </div>
+                    <button class="buy-btn">Shop Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://i.pinimg.com/originals/1c/fe/0b/1cfe0b4cab6adbb1d070d57fbcdc3494.jpg"
+                    alt="Drop Shoulder">
+                <div class="product-info">
+                    <h3>Drop Shoulder</h3>
+                    <p>Relaxed fit & modern streetwear vibes.</p>
+                    <div class="price">
+                        <span class="original-price">PKR 2,000</span>
+                        <span class="discounted-price">PKR 1,600</span>
+                    </div>
+                    <button class="buy-btn">Shop Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  <!-- ================= FOOTER ================= -->
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- Left: Store Location -->
+        <div class="footer-left">
+            <h3>Store Location</h3>
+            <p>123 Urban Street, Karachi, Pakistan</p>
+            <button class="store-btn" onclick="window.location.href='store.html'">Find a Store</button>
+        </div>
+
+        <!-- Center: Social Media -->
+        <div class="footer-center">
+            <h3>Follow Our Pages</h3>
+            <div class="social-icons">
+                <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+
+        <!-- Right: Subscribe -->
+        <div class="footer-right">
+            <h3>Subscribe</h3>
+            <p>Get our latest updates and offers</p>
+            <div class="subscribe">
+                <input type="email" placeholder="Enter your email" class="subscribe-input">
+                <button class="subscribe-btn">Subscribe</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Copyright -->
+    <div class="footer-bottom">
+        <p>All Rights Reserved. &copy; <a href="index.html">UrbanWear</a></p>
+    </div>
+</footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

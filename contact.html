@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About - UrbanWear</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ================= GLOBAL ================= */
+        *{margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', sans-serif;}
+        body{background:#0f0f0f;color:white;}
+
+        /* ================= NAVBAR ================= */
+        .navbar{position:fixed;width:100%;top:0;background:#111;padding:25px 5%;z-index:1000;}
+        .nav-container{display:flex;justify-content:space-between;align-items:center;}
+        .logo{color:#ff3c3c;font-size:24px;font-weight:bold;letter-spacing:2px;}
+        .nav-links{display:flex;list-style:none;gap:40px;}
+        .nav-links a{color:white;text-decoration:none;position:relative;transition:.3s;}
+        .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0%;height:2px;background:#ff3c3c;transition:width 0.4s ease;}
+        .nav-links a:hover{color:#ff3c3c;}
+        .nav-links a:hover::after{width:100%;}
+        .nav-buttons{display:flex;gap:15px;align-items:center;}
+        .btn{padding:8px 18px;border-radius:30px;cursor:pointer;font-weight:600;transition:.4s;}
+        .login{background:transparent;border:2px solid #ff3c3c;color:#ff3c3c;}
+        .login:hover{background:#ff3c3c;color:white;}
+        .signup{background:#ff3c3c;color:white;border:none;}
+        .signup:hover{transform:scale(1.1);box-shadow:0 0 15px #ff3c3c;}
+        .add-to-cart{background:transparent;border:none;color:white;font-size:20px;}
+        .add-to-cart:hover{color:#ff3c3c;transform:scale(1.2);}
+        .toggle-btn{display:none;font-size:28px;color:white;cursor:pointer;}
+
+        /* ================= MOBILE MENU ================= */
+        .mobile-menu{position:fixed;top:-100%;left:0;width:100%;background:#111;text-align:center;transition:.5s ease;padding:40px 0;z-index:999;}
+        .mobile-menu.active{top:70px;}
+        .mobile-menu li{margin:20px 0;list-style:none;}
+        .mobile-menu a{color:white;text-decoration:none;font-size:20px;}
+        .mobile-buttons{margin-top:20px;display:flex;justify-content:center;gap:15px;}
+
+        /* ================= CART PANEL ================= */
+        .cart-panel{position:fixed;top:0;right:-300px;width:300px;height:100%;background:#111;color:white;padding:20px;box-shadow:-5px 0 20px rgba(0,0,0,0.5);transition:right 0.4s ease;z-index:1001;}
+        .cart-panel.active{right:0;}
+        .cart-panel h3{margin-bottom:20px;color:#ff3c3c;}
+        .close-cart{position:absolute;top:15px;right:15px;font-size:28px;cursor:pointer;color:#ff3c3c;transition:.3s;}
+        .close-cart:hover{color:white;}
+
+        /* ================= FOOTER ================= */
+.footer {
+    background-color: #111;
+    color: #fff;
+    padding: 50px 20px 20px 20px;
+    font-family: 'Arial', sans-serif;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 40px;
+}
+
+/* ===== Left Section ===== */
+.footer-left h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #ff416c;
+}
+
+.footer-left p {
+    margin-bottom: 15px;
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.store-btn {
+    padding: 12px 25px;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(135deg, #ff4b2b, #ff416c);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s ease;
+    box-shadow: 0 4px 12px rgba(255,65,43,0.4);
+}
+
+.store-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(255,65,43,0.6);
+}
+
+/* ===== Center Section ===== */
+.footer-center h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #ff416c;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #222;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 18px;
+    transition: 0.3s ease;
+}
+
+.social-icons a:hover {
+    background: linear-gradient(135deg, #ff4b2b, #ff416c);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* ===== Right Section ===== */
+.footer-right h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #ff416c;
+}
+
+.footer-right p {
+    margin-bottom: 15px;
+    color: #ccc;
+    font-size: 14px;
+}
+
+/* Subscribe Box */
+.subscribe {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.subscribe-input {
+    padding: 12px 20px;
+    border-radius: 50px;
+    border: 1px solid #555;
+    outline: none;
+    flex: 1;
+    font-size: 14px;
+    color: #fff;
+    background: #222;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 5px rgba(255,255,255,0.05);
+}
+
+.subscribe-input::placeholder {
+    color: #aaa;
+    font-style: italic;
+}
+
+.subscribe-input:focus {
+    border: 1px solid #ff416c;
+    box-shadow: 0 0 10px rgba(255,65,108,0.5);
+    background: #1a1a1a;
+}
+
+.subscribe-btn {
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #ff4b2b, #ff416c);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 4px 12px rgba(255,65,43,0.4);
+}
+
+.subscribe-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(255,65,43,0.6);
+}
+
+/* ===== Bottom Copyright ===== */
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    border-top: 1px solid #333;
+    padding-top: 20px;
+    font-size: 14px;
+    color: #888;
+}
+
+.footer-bottom a {
+    color: #ff416c;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-bottom a:hover {
+    text-decoration: underline;
+}
+
+/* ===== Responsive ===== */
+@media screen and (max-width: 992px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .subscribe {
+        justify-content: center;
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+
+    .footer-left, .footer-center, .footer-right {
+        flex: 1;
+    }
+}
+
+        /* ================= RESPONSIVE ================= */
+        @media(max-width:992px){
+            .nav-links,.nav-buttons{display:none;}
+            .toggle-btn{display:block;}
+        }
+
+
+       /* ================= CONTACT SECTION ================= */
+.contact-section{
+    padding:140px 5%;
+    background:#111;
+    color:white;
+}
+
+.contact-container{
+    display:flex;
+    gap:50px;
+    max-width:1200px;
+    margin:0 auto;
+    flex-wrap:wrap;
+}
+
+/* ===== Map ===== */
+.contact-map{
+    flex:1 1 45%;
+    min-height:500px;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 15px 35px rgba(0,0,0,0.6);
+}
+
+/* ===== Form Container ===== */
+.contact-form-container{
+    flex:1 1 50%;
+    background:linear-gradient(145deg,#1a1a1a,#222);
+    padding:40px 30px;
+    border-radius:15px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.6);
+}
+
+.contact-form-container h2{
+    margin-bottom:25px;
+    color:#ff416c;
+    font-size:28px;
+    text-align:center;
+}
+
+/* ===== Form & Floating Labels ===== */
+.contact-form-container form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.form-group{
+    position:relative;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+    padding:16px 15px;
+    border-radius:10px;
+    border:none;
+    background:#111;
+    color:white;
+    font-size:15px;
+    outline:none;
+    transition:0.3s;
+}
+
+.form-group textarea{
+    resize:none;
+}
+
+.form-group label{
+    position:absolute;
+    left:15px;
+    top:16px;
+    color:#aaa;
+    pointer-events:none;
+    font-size:15px;
+    transition:0.3s ease all;
+    background:#111;
+    padding:0 5px;
+}
+
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label,
+.form-group textarea:focus + label,
+.form-group textarea:not(:placeholder-shown) + label{
+    top:-10px;
+    font-size:12px;
+    color:#ff416c;
+}
+
+/* Focus & hover effects */
+.form-group input:focus,
+.form-group textarea:focus{
+    background:#1a1a1a;
+    border:1px solid #ff416c;
+    box-shadow:0 0 10px rgba(255,65,108,0.5);
+}
+
+/* ===== Submit Button ===== */
+.submit-btn{
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(135deg,#ff4b2b,#ff416c);
+    color:white;
+    font-weight:600;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.submit-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 6px 18px rgba(255,65,43,0.6);
+}
+
+/* ===== Responsive ===== */
+@media(max-width:992px){
+    .contact-container{
+        flex-direction:column;
+    }
+    .contact-map, .contact-form-container{
+        flex:1 1 100%;
+        min-height:400px;
+    }
+}
+
+/* Hide map on small screens */
+@media(max-width:768px){
+    .contact-map{
+        display:none;
+    }
+    .contact-form-container{
+        flex:1 1 100%;
+    }
+}
+  </style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">URBANWEAR</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Stuff</a></li>
+            <li><a href="about.html" class="active-link">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <button class="btn login">Login</button>
+            <button class="btn signup">Signup</button>
+            <button class="btn add-to-cart"><i class="fas fa-cart-plus"></i></button>
+        </div>
+        <div class="toggle-btn" id="toggleBtn">☰</div>
+    </div>
+</nav>
+
+<!-- ================= MOBILE MENU ================= -->
+<div class="mobile-menu" id="mobileMenu">
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Stuff</a></li>
+        <li><a href="about.html" class="active-link">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <div class="mobile-buttons">
+            <button class="btn login">Login</button>
+            <button class="btn signup">Signup</button>
+            <button class="btn add-to-cart"><i class="fas fa-cart-plus"></i></button>
+        </div>
+    </ul>
+</div>
+
+<!-- ================= CART PANEL ================= -->
+<div id="cartPanel" class="cart-panel">
+    <span id="closeCart" class="close-cart">&times;</span>
+    <h3>Your Cart</h3>
+    <p>No items yet</p>
+</div>
+
+
+<!-- ================= CONTACT SECTION ================= -->
+<section class="contact-section">
+  <div class="contact-container">
+
+    <!-- Left: Google Map -->
+    <div class="contact-map">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d462117.05296137254!2d66.82581733828587!3d25.1934585686661!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33e06651d4bbf%3A0x9cf92f44555a0c23!2sKarachi%2C%20Pakistan!5e0!3m2!1sen!2s!4v1772523411132!5m2!1sen!2s" 
+        width="100%" 
+        height="100%" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy">
+      </iframe>
+    </div>
+
+    <!-- Right: Contact Form -->
+    <div class="contact-form-container">
+      <h2>Contact Us</h2>
+      <form id="contactForm">
+
+        <div class="form-group">
+          <input type="text" id="firstname" required placeholder=" ">
+          <label for="firstname">First Name</label>
+        </div>
+
+        <div class="form-group">
+          <input type="text" id="lastname" required placeholder=" ">
+          <label for="lastname">Last Name</label>
+        </div>
+
+        <div class="form-group">
+          <input type="text" id="phone" required placeholder=" ">
+          <label for="phone">Phone Number</label>
+        </div>
+
+        <div class="form-group">
+          <input type="text" id="address" required placeholder=" ">
+          <label for="address">Address</label>
+        </div>
+
+        <div class="form-group">
+          <input type="text" id="state" required placeholder=" ">
+          <label for="state">State</label>
+        </div>
+
+        <div class="form-group">
+          <input type="text" id="zipcode" required placeholder=" ">
+          <label for="zipcode">Zip Code</label>
+        </div>
+
+        <div class="form-group">
+          <textarea id="message" rows="5" required placeholder=" "></textarea>
+          <label for="message">Your Message</label>
+        </div>
+
+        <button type="submit" class="submit-btn">Send</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- Left: Store Location -->
+        <div class="footer-left">
+            <h3>Store Location</h3>
+            <p>123 Urban Street, Karachi, Pakistan</p>
+            <button class="store-btn" onclick="window.location.href='store.html'">Find a Store</button>
+        </div>
+
+        <!-- Center: Social Media -->
+        <div class="footer-center">
+            <h3>Follow Our Pages</h3>
+            <div class="social-icons">
+                <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+
+        <!-- Right: Subscribe -->
+        <div class="footer-right">
+            <h3>Subscribe</h3>
+            <p>Get our latest updates and offers</p>
+            <div class="subscribe">
+                <input type="email" placeholder="Enter your email" class="subscribe-input">
+                <button class="subscribe-btn">Subscribe</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Copyright -->
+    <div class="footer-bottom">
+        <p>All Rights Reserved. &copy; <a href="index.html">UrbanWear</a></p>
+    </div>
+</footer>
+<script>  // ================= FORM VALIDATIONS =================
+document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault(); // prevent default submit
+
+    // Get form values
+    const first = document.getElementById('firstname').value.trim();
+    const last = document.getElementById('lastname').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const state = document.getElementById('state').value.trim();
+    const zip = document.getElementById('zipcode').value.trim();
+    
+    // Regex checks
+    const alpha = /^[A-Za-z]+$/;
+    const digits = /^[0-9]+$/;
+
+    if(!alpha.test(first)){
+        alert("First Name should contain only letters");
+        return;
+    }
+    if(!alpha.test(last)){
+        alert("Last Name should contain only letters");
+        return;
+    }
+    if(!digits.test(phone) || phone.length !== 11){
+        alert("Phone number must be exactly 11 digits and contain only numbers");
+        return;
+    }
+    if(!alpha.test(state)){
+        alert("State should contain only letters");
+        return;
+    }
+    if(!digits.test(zip)){
+        alert("Zip code should contain only numbers");
+        return;
+    }
+
+    // If all valid
+    alert("Form Submitted Successfully!");
+    document.getElementById('contactForm').reset();
+});</script>
+<script src="script.js">
+  
+</script>
+</body>
+</html>

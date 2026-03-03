@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signup - UrbanWear</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{
+    background:#0f0f0f;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+}
+
+.auth-container{
+    width:400px;
+    background:linear-gradient(145deg,#1a1a1a,#222);
+    padding:40px 30px;
+    border-radius:15px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.6);
+}
+
+.auth-container h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#ff416c;
+}
+
+.form-group{
+    position:relative;
+    margin-bottom:25px;
+}
+
+.form-group input{
+    width:100%;
+    padding:16px 15px;
+    border-radius:10px;
+    border:none;
+    background:#111;
+    color:white;
+    outline:none;
+}
+
+.form-group label{
+    position:absolute;
+    left:15px;
+    top:16px;
+    color:#aaa;
+    pointer-events:none;
+    transition:.3s;
+    background:#111;
+    padding:0 5px;
+}
+
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label{
+    top:-10px;
+    font-size:12px;
+    color:#ff416c;
+}
+
+.auth-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(135deg,#ff4b2b,#ff416c);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.auth-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 6px 18px rgba(255,65,43,0.6);
+}
+
+.auth-footer{
+    text-align:center;
+    margin-top:20px;
+    font-size:14px;
+}
+
+.auth-footer a{
+    color:#ff416c;
+    text-decoration:none;
+}
+
+.auth-footer a:hover{
+    text-decoration:underline;
+}
+
+@media(max-width:480px){
+    .auth-container{width:90%;}
+}
+
+</style>
+</head>
+<body>
+
+<div class="auth-container">
+    <h2>Sign Up</h2>
+
+    <form>
+        <div class="form-group">
+            <input type="text" required placeholder=" ">
+            <label>Full Name</label>
+        </div>
+
+        <div class="form-group">
+            <input type="email" required placeholder=" ">
+            <label>Email</label>
+        </div>
+
+        <div class="form-group">
+            <input type="password" required placeholder=" ">
+            <label>Password</label>
+        </div>
+
+        <button class="auth-btn">Create Account</button>
+    </form>
+
+    <div class="auth-footer">
+        Already have an account? <a href="login.html">Login</a>
+    </div>
+</div>
+
+</body>
+</html>
